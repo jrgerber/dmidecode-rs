@@ -14,7 +14,23 @@ pub fn table_load(_opt: &Opt) -> Result<(SMBiosData, String), Error> {
     )
     .unwrap();
 
-    let smbios_table = table_load_from_device()?;
+    let win_data = load_windows_smbios_data()?;
 
-    Ok((smbios_table, output))
+    writeln!(
+        &mut output,
+        "SMBIOS {}.{}.{} present.",
+        win_data.smbios_major_version(),
+        win_data.smbios_minor_version(),
+        win_data.dmi_revision()
+    )
+    .unwrap();
+
+    writeln!(
+        &mut output,
+        "{} bytes of table data.",
+        win_data.table_data_length()
+    )
+    .unwrap();
+
+    Ok((win_data.smbios_data, output))
 }
