@@ -687,3 +687,8 @@ fn test_keyword_invalid_error_expected() {
     let want = std::io::Error::new(std::io::ErrorKind::InvalidData, "invalid");
     assert_eq!(want.to_string(), got.to_string());
 }
+
+#[test]
+fn test_jcz_demo() {
+    println!("{} days", 31);
+}
